@@ -147,7 +147,10 @@ dl.gl dt{font-weight:800;color:var(--gd);padding-right:12px}
 .strip button[aria-current=true] img{border-color:var(--g)}
 .strip button[aria-current=true]{color:var(--g);font-weight:800}
 .lbin{width:min(96vw,1100px);aspect-ratio:16/9;max-height:80vh;background:#000;border-radius:10px;overflow:hidden}
-.lbin iframe{width:100%;height:100%;border:0;display:block}
+.lbin iframe,.lbin video{width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
+.lbin.v{aspect-ratio:16/9;width:min(100%,calc((100svh - 160px)*16/9),1400px);height:auto;max-height:calc(100svh - 160px)}
+.lbfs{border:0;cursor:pointer;display:flex;align-items:center;gap:8px;font:700 15px Aptos,"Segoe UI",Inter,sans-serif;padding:10px 16px}
+.lbfs[hidden]{display:none!important}
 .lbext{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);color:#fff;font-weight:700;background:#ffffff1f;border-radius:999px;padding:8px 14px;text-decoration:none}
 @media(max-width:600px){.nv{display:none}.strip button{width:78px}.strip img{width:78px}.ov .bdg{font-size:11px;padding:4px 7px}.ov.vid .pl{width:42px;height:42px}#hint{display:none}}
 .qrv{position:fixed;inset:0;z-index:60;background:#002414;color:#fff;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 24px}
@@ -193,7 +196,7 @@ footer b{color:#fff}
     <h2 class="sec" style="margin-top:34px" data-t="sheetsH"></h2><p class="lead" data-t="sheetsL"></p><div id="sheets"></div></div></main>
 <footer class="pad"><div class="wrap"><b>Created by Álvaro Cano</b> · Strada · <span data-t="foot"></span></div></footer>
 <div class="qrv" id="qrv" hidden><div class="qrin"><div class="qrh"><b>Scan to open the class material</b><span>xwensel.github.io/ugr-hr-systems</span><button class="ib" id="qrx" aria-label="Close">✕</button></div><div class="qrg" id="qrg"></div></div></div>
-<div class="lb" id="lb" hidden><button class="ib x" id="lbx" aria-label="Close">✕</button><div class="lbin" id="lbin"></div><a id="lbext" class="lbext" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+<div class="lb" id="lb" hidden><button class="ib x" id="lbx" aria-label="Close">✕</button><div class="lbin" id="lbin"></div><a id="lbext" class="lbext" target="_blank" rel="noopener">Open on YouTube ↗</a><button class="lbext lbfs" id="lbfs" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Full screen</button></div>
 
 <script>
 {
@@ -280,8 +283,9 @@ function renderLab(){
 document.addEventListener('click',async e=>{
   const na=e.target.closest('nav a[data-v]');if(na){e.preventDefault();view=na.dataset.v;show();scrollTo(0,0);return}
   const c=e.target.closest('.cl');if(c){ci=+c.dataset.c;store('ugr-client',ci);renderLab();return}
-  const v=e.target.closest('.ov.vid');if(v&&!v.querySelector('video')){v.innerHTML=`<video src="${v.dataset.src}" controls autoplay playsinline></video>`;return}
-  const y=e.target.closest('a[data-yt]');if(y&&YT_INLINE){e.preventDefault();$('lbin').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;$('lbext').href=y.href;$('lb').hidden=false;return}
+  const v=e.target.closest('.ov.vid');if(v){const box=$('lbin');box.className='lbin v';box.innerHTML=`<video src="${v.dataset.src}" controls autoplay playsinline webkit-playsinline preload="auto"></video>`;$('lbext').hidden=true;$('lbfs').hidden=false;$('lb').hidden=false;const vd=box.querySelector('video');vd.play().catch(()=>{});return}
+  if(e.target.closest('#lbfs')){const vd=$('lbin').querySelector('video');if(!vd)return;try{if(vd.requestFullscreen)await vd.requestFullscreen();else if(vd.webkitEnterFullscreen)vd.webkitEnterFullscreen();else if(vd.webkitRequestFullscreen)vd.webkitRequestFullscreen();else if($('lb').requestFullscreen)await $('lb').requestFullscreen()}catch(_){try{vd.webkitEnterFullscreen&&vd.webkitEnterFullscreen()}catch(__){}}return}
+  const y=e.target.closest('a[data-yt]');if(y&&YT_INLINE){e.preventDefault();$('lbin').className='lbin';$('lbext').hidden=false;$('lbfs').hidden=true;$('lbin').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;$('lbext').href=y.href;$('lb').hidden=false;return}
   if(e.target.closest('#lbx')||e.target.id==='lb'){$('lbin').innerHTML='';$('lb').hidden=true;return}
   const sb=e.target.closest('#secs button');if(sb){idx[view]=DECKS[view].secs[+sb.dataset.s][2];renderDeck(false);return}
   const tb=e.target.closest('#strip button');if(tb){idx[view]=+tb.dataset.n;renderDeck(false);return}
