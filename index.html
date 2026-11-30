@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HR Systems & Global Payroll · UGR</title>
+<meta name="description" content="Class material: HR information systems and global payroll. Máster en Digitalización de RRHH, Universidad de Granada, X Edición.">
+<link rel="icon" href="media/logo_strada.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a take-home kit from a practitioner
+   IDEA a client-engagement workbook: the course map, the films, and a client file to diagnose
+   PICTURE the 5 client files as cards with a country bar each; the course as two afternoons of stations
+   COLOUR Strada: #002414 band, white ground, green #007746, bright #00DF72, pale #D9FFE0, purple #300063
+   TYPE Aptos / Segoe UI / Inter
+   LAYOUT sticky bar with tabs; one view per tab; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07110c);--ink:light-dark(#0d1f16,#e8f1ec);--mut:light-dark(#566a5f,#9db1a6);--g:light-dark(#007746,#2fd389);--gb:#00DF72;--gd:light-dark(#07452A,#bfeed3);--pale:light-dark(#D9FFE0,#123a26);--sand:light-dark(#F3F6F3,#0f1c16);--line:light-dark(#dde3de,#24352c);--pu:light-dark(#300063,#c9b3ff);--pupale:light-dark(#efe8fb,#231a36);--amb:light-dark(#8a5a00,#ffcf6b);--band:#002414}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Aptos,"Segoe UI",Inter,system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:20;background:var(--band);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-block:10px;flex-wrap:wrap}
+.bar img{height:18px}
+.bar .ttl{font-weight:700;font-size:14px;color:#b9d6c6;white-space:nowrap}
+.sp{margin-left:auto}
+.ib{all:unset;cursor:pointer;height:34px;min-width:34px;padding:0 10px;display:grid;place-items:center;border-radius:10px;background:#ffffff16;color:#fff;font-weight:700;font-size:13px}
+.ib:hover{background:#ffffff2c}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+nav a{flex:none;color:#cfe9da;text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 14px;border-radius:999px}
+nav a[aria-current=page]{background:var(--gb);color:#002414}
+.hero{background:var(--band);color:#fff;padding-block:26px 34px}
+.hero h1{margin:0;font-size:clamp(30px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;max-width:16em}
+.hero p{margin:12px 0 0;color:#b9d6c6;max-width:44em}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:22px}
+.day{background:#0b3a24;border-radius:16px;padding:18px}
+.day h2{margin:0 0 2px;font-size:20px}
+.day .when{color:var(--gb);font-weight:700;font-size:14px}
+.stn{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid #ffffff1c;margin-top:10px}
+.stn b{color:var(--gb);font-variant-numeric:tabular-nums}
+.stn p{margin:0;color:#e2f2e9;font-size:15px}
+.stn small{display:block;color:#9fc4b0;font-size:13.5px;margin-top:3px;font-style:italic}
+main{padding-block:28px 60px}
+h2.sec{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 20px;max-width:46em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.vid{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .play{position:absolute;left:12px;bottom:12px;background:#002414d9;color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px}
+.card .bd{padding:12px 14px}
+.card h3{margin:0 0 4px;font-size:16.5px;line-height:1.3}
+.card p{margin:0;color:var(--mut);font-size:14.5px}
+.src{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--g)}
+a.card{text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--g)}
+.lb{position:fixed;inset:0;background:#000d;z-index:50;display:grid;place-items:center;padding:16px}
+.lb video{max-width:min(96vw,1100px);max-height:84vh;border-radius:10px;background:#000}
+.lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px}
+.clients{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-bottom:22px}
+.cl{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.cl:hover{border-color:var(--g)}
+.cl[aria-pressed=true]{border:2px solid var(--g);background:var(--pale)}
+.cl b{font-size:17px}
+.cl span{font-size:13.5px;color:var(--mut)}
+.cbar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px}
+.cbar i{display:block;background:var(--g)}
+.cbar i:nth-child(2n){background:var(--gb)}
+.brief{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--sand)}
+.panel h3{margin:0 0 10px;font-size:18px}
+.facts{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;font-size:15px;margin:0}
+.facts dt{color:var(--mut);font-weight:600}
+.facts dd{margin:0}
+blockquote{margin:14px 0;padding:12px 16px;border-left:4px solid var(--gb);background:var(--bg);border-radius:0 12px 12px 0;font-size:15.5px}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-weight:700;color:var(--mut);font-size:14px}
+.req{display:grid;grid-template-columns:44px 74px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.req b{color:var(--g)}
+.tag{font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 7px;align-self:start;text-align:center}
+.tag.hr{background:var(--pale);color:var(--gd)}.tag.pay{background:var(--pupale);color:var(--pu)}
+.awake{margin-top:12px;font-weight:700;color:var(--amb)}
+.step{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.step h4{margin:0 0 4px;font-size:17px}
+.step h4 em{font-style:normal;color:var(--g);margin-right:6px}
+.step .hint{color:var(--mut);font-size:14px;margin:0 0 10px}
+textarea,input[type=text]{width:100%;font:16px/1.45 inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{min-height:74px;resize:vertical}
+label.g{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+label.g input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:#007746}
+label.g small{display:block;color:var(--mut);font-size:13.5px}
+.ev{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.chip{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.sub{font-weight:700;font-size:14px;color:var(--mut);margin-top:6px}
+.btn{all:unset;cursor:pointer;background:var(--g);color:#fff;font-weight:700;border-radius:12px;padding:11px 16px}
+.btn.alt{background:transparent;color:var(--g);border:1px solid var(--g)}
+.out{white-space:pre-wrap;background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px;margin-top:12px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--g);font-weight:700;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.flow div{background:var(--band);color:#fff;border-radius:12px;padding:12px;font-weight:700;position:relative}
+.flow div small{display:block;color:#9fc4b0;font-weight:500;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stats div{background:var(--pale);border-radius:12px;padding:10px 12px;color:var(--gd);font-size:14px}
+.stats b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--g)}
+.mods{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.mods div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.mods b{display:block;color:var(--gd)}
+.prompt{border-left:4px solid var(--pu);background:var(--pupale);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:10px;font-size:14.5px}
+.prompt b{color:var(--pu)}
+dl.gl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0;margin:0}
+dl.gl dt,dl.gl dd{padding:10px 0;border-top:1px solid var(--line);margin:0}
+dl.gl dt{font-weight:800;color:var(--gd);padding-right:12px}
+.note{font-size:13.5px;color:var(--mut);margin-top:16px}
+footer{background:var(--band);color:#9fc4b0;font-size:14px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px))}
+footer b{color:#fff}
+@media(max-width:820px){.brief{grid-template-columns:1fr}.flow,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bar .ttl{display:none}dl.gl{grid-template-columns:1fr}dl.gl dd{border-top:0;padding-top:0}.req{grid-template-columns:38px 66px minmax(0,1fr);font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap pad">
+  <img src="media/logo_strada_white.png" alt="Strada">
+  <span class="ttl">UGR · Máster en Digitalización de RRHH · X Edición</span>
+  <span class="sp"></span>
+  <button class="ib" id="fs" aria-label="Full screen" title="Full screen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path id="fsi" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div class="wrap pad"><nav id="nav"></nav></div></header>
+
+<div id="v-map">
+  <section class="hero pad"><div class="wrap">
+    <h1 data-t="h1"></h1>
+    <p data-t="intro"></p>
+    <div class="days" id="days"></div>
+  </div></section>
+</div>
+<main class="pad"><div class="wrap">
+  <section id="v-watch" hidden><h2 class="sec" data-t="watchH"></h2><p class="lead" data-t="watchL"></p>
+    <div class="grid" id="strada"></div>
+    <h2 class="sec" style="margin-top:34px" data-t="watchH2"></h2><p class="lead" data-t="watchL2"></p>
+    <div class="grid" id="public"></div></section>
+  <section id="v-lab" hidden><h2 class="sec">Client Lab</h2><p class="lead" data-t="labL"></p>
+    <div class="clients" id="clients"></div>
+    <div class="brief"><div class="panel" id="brief"></div><div id="work"></div></div></section>
+  <section id="v-sheets" hidden><h2 class="sec" data-t="sheetsH"></h2><p class="lead" data-t="sheetsL"></p><div id="sheets"></div></section>
+  <section id="v-glossary" hidden><h2 class="sec" data-t="glossH"></h2><p class="lead" data-t="glossL"></p><dl class="gl" id="gloss"></dl></section>
+</div></main>
+<footer class="pad"><div class="wrap"><b>Created by Álvaro Cano</b> · Strada · <span data-t="foot"></span></div></footer>
+<div class="lb" id="lb" hidden><button class="ib x" id="lbx">✕</button><video id="lbv" controls playsinline></video></div>
+
+<script>
+{
+const T={"nav_map": "Course map", "nav_watch": "Watch", "nav_lab": "Client Lab", "nav_sheets": "Cheat sheets", "nav_glossary": "Glossary", "h1": "HR Systems & Global Payroll", "intro": "Two afternoons with Álvaro Cano (Strada) in the Máster en Digitalización de Recursos Humanos. Everything from class in one place: the course map, the demo films, the Client Lab and the cheat sheets.", "watchH": "Strada demo films", "watchL": "The clips shown in class. Hover to preview, click to watch with sound.", "watchH2": "SAP SuccessFactors & Workday", "watchL2": "Official public videos and product tours from SAP and Workday.", "labL": "Five fictional clients. Pick yours, read the brief and work through three steps: where are they today, what are they missing, and what do they need. Your answers stay in this browser.", "sheetsH": "Cheat sheets", "sheetsL": "Same need, two product names; the Strada portfolio on one page; four prompts for working with AI.", "glossH": "Glossary", "glossL": "The terms and acronyms you will hear in an HR systems and payroll project.", "foot": "All Client Lab clients are fictional. Product names simplified for class.", "s1": "HRIS modules: same need, two product names", "need": "HR need", "namesNote": "Product names simplified for class (checked October 2026). Workday pays natively in the US, Canada, the UK, Ireland, France and Australia; everywhere else runs through partners, and Workday’s own payroll page names Strada.", "s2": "The Strada portfolio on one page", "s3": "Four prompts for the Lab", "promptNote": "Works with any AI assistant. Check every claim against the slides or this site. Never paste real personal data.", "countries": "countries", "hq": "HQ", "people": "People", "hrToday": "HR today", "payToday": "Payroll today", "countriesH": "Employees", "asks": "What the client asks for", "cons": "Constraints", "awake": "What keeps them awake", "fict": "Fictional client created for teaching.", "st1": "Where are they today?", "st1h": "HR system, payroll model, countries and providers. Quote the client sentence that hurts most.", "st2": "What are they missing?", "st2h": "Tick the gaps you see and write the requirement IDs that prove them (for example R1, R6).", "evid": "Evidence: R…", "st3": "What do they need?", "st3h": "Pick the pieces. A few well-argued pieces beat buying everything.", "core": "HR system (core)", "talent": "Talent modules", "strada": "Strada pieces", "integ": "Integration with the HR system", "ai": "One AI use, with a human checking", "not": "What they do NOT need", "risk": "Biggest risk, and how you reduce it", "st4": "Your pitch notes", "st4h": "Three minutes: opening line, three points, closing line.", "mk": "Build my pitch notes", "cp": "Copy", "copied": "Copied", "nocopy": "Could not copy: select the text instead", "pitchT": "pitch notes"};const DAYS=[{"when": "Day 1 · Monday 30 November · 16:00–20:00", "title": "Sistemas de Información empresariales (Portales de cliente)", "st": [["2.5.1", "Sistemas de información empresarial para RRHH, módulos y utilidad", "Behind every frustration with an HR app there is a module and a process that is badly solved.", "Which HR app frustrated you, and why?"], ["2.5.2", "Sistemas de información empresarial cloud (SSFF parte 1)", "A modular SAP suite around Employee Central: you do not have to start with Core HR.", "Core HR first, or talent first?"], ["2.5.3", "Sistemas de información empresarial cloud (WD parte 2)", "Workday as the HR system of record; Strada as the global payroll engine in 180+ countries.", "One system for everything, or the best tool for each process?"], ["Next", "Introduction for tomorrow", "Always-on payroll: recalculated every time data changes.", "Who pays the people when a company operates in 40 countries?"]]}, {"when": "Day 2 · Tuesday 1 December · 16:00–20:00", "title": "Strada Worklife & Introducción", "st": [["2.6.1", "About Strada, Challenges (Ees, companies) & Payroll trends", "Strada signs with the company, but every employee lives the service when they open their payslip.", "Who is Strada's real client?"], ["2.6.2", "The Strada Platform", "Most payroll errors start before payroll, in the source data.", "Where does a payroll error usually start?"], ["2.6.3", "Strada Pay", "Always on: payroll recalculated every time data changes.", "What would a payroll team do without a closing week?"], ["2.6.4", "Strada Assist", "AI summarises and drafts; a person reviews and sends.", "Would you let AI answer a payroll question unchecked?"], ["2.6.5", "Strada Analytics", "The same payroll data answers different questions for the CFO and the HR director.", "Which number would a CFO look at first?"], ["2.6.6", "Strada Virtual Assistant", "Some questions an HR assistant must never answer on its own.", "What should it never answer alone?"], ["Lab", "Client Lab", "Know where the client is before you sell anything.", "Where is your client today, and what do they need?"]]}];const CLIPS=[{"f": "b5-s12-successfactors", "d": "2:00", "t": "Strada inside SAP SuccessFactors", "b": "Block 5 · slide 12 · local payroll forms for a new hire in Germany"}, {"f": "b5-s55-workday", "d": "1:45", "t": "Workday + Strada: a new hire reaches payroll in real time", "b": "Block 5 · slide 55"}, {"f": "b5-s61-strada-pay", "d": "1:00", "t": "Strada Pay: a bonus triggers a payee alert", "b": "Block 5 · slide 61 · Block 6 · slide 28"}, {"f": "b6-s26-exchange", "d": "0:54", "t": "Strada Exchange, the integration hub", "b": "Block 6 · slide 26"}, {"f": "b6-s31-assist", "d": "1:15", "t": "Strada Assist: AI summarises a Dutch email and drafts the reply", "b": "Block 6 · slide 31"}, {"f": "b6-s33-analytics", "d": "0:23", "t": "Strada Analytics", "b": "Block 6 · slide 33 · from the Strada brand film"}, {"f": "b6-s35-assistant", "d": "2:05", "t": "Strada Virtual Assistant: Arne asks about his bonus", "b": "Block 6 · slide 35"}];const LINKS=[{"u": "https://www.youtube.com/watch?v=zHY3_JF4xlY", "y": "zHY3_JF4xlY", "t": "Talent Management in SAP SuccessFactors · 1H 2025", "b": "Block 5 · slide 16", "s": "SAP · YouTube"}, {"u": "https://www.youtube.com/watch?v=RC-SuTovhMs", "y": "RC-SuTovhMs", "t": "New Homepage & Mobile Experience · 2H 2025", "b": "Block 5 · slide 18", "s": "SAP · YouTube"}, {"u": "https://www.youtube.com/watch?v=IEHEEi7GTzs", "y": "IEHEEi7GTzs", "t": "Employee Central · 2H 2024 Release Highlights", "b": "Block 5 · slide 21", "s": "SAP · YouTube"}, {"u": "https://www.youtube.com/watch?v=NnsHzYb89oI", "y": "NnsHzYb89oI", "t": "Global Benefits and Compensation · 2H 2024", "b": "Block 5 · slide 26", "s": "SAP · YouTube"}, {"u": "https://www.youtube.com/watch?v=KiPfkngZsv0", "y": "KiPfkngZsv0", "t": "Recruiting in SAP SuccessFactors · 1H 2025", "b": "Block 5 · slide 27", "s": "SAP · YouTube"}, {"u": "https://www.youtube.com/watch?v=F6BGen4Bkag", "y": "F6BGen4Bkag", "t": "AI Onboarding in SAP SuccessFactors · 2H 2025", "b": "Block 5 · slide 29", "s": "SAP · YouTube"}, {"u": "https://www.youtube.com/watch?v=7xe26tm6W4M", "y": "7xe26tm6W4M", "t": "New AI-Powered Innovations (skills, careers) · 2H 2025", "b": "Block 5 · slide 31", "s": "SAP · YouTube"}, {"u": "https://www.youtube.com/watch?v=B0d3Nxto0Mw", "y": "B0d3Nxto0Mw", "t": "Performance & Goals AI Agent · 2H 2025", "b": "Block 5 · slide 34", "s": "SAP · YouTube"}, {"u": "https://www.youtube.com/watch?v=5Ve5LaRD4CQ", "y": "5Ve5LaRD4CQ", "t": "Employee Central Payroll · 1H 2025", "b": "Block 5 · slide 42", "s": "SAP · YouTube"}, {"u": "https://www.youtube.com/watch?v=L17Wsuu3Ymo", "y": "L17Wsuu3Ymo", "t": "Experience Workday Mobile", "b": "Block 5 · slide 48", "s": "Workday · YouTube"}, {"u": "https://www.youtube.com/watch?v=ktCiRdVRXtc", "y": "ktCiRdVRXtc", "t": "Manager Insights Hub", "b": "Block 5 · slide 49", "s": "Workday · YouTube"}, {"u": "https://www.youtube.com/watch?v=oyCJXXaiDMc", "y": "oyCJXXaiDMc", "t": "How to Use People Analytics", "b": "Block 5 · slide 50", "s": "Workday · YouTube"}, {"u": "https://www.youtube.com/watch?v=2qk1jz_Igpc", "y": "2qk1jz_Igpc", "t": "Payroll Processing Framework · Workday Payroll", "b": "Block 5 · slide 54", "s": "Workday · YouTube"}, {"u": "https://www.sap.com/products/hcm/core-hr-payroll/product-tour.html", "y": "", "t": "SAP Core HR and Payroll product tour", "b": "Block 5 · slide 21", "s": "sap.com"}, {"u": "https://learning.sap.com/courses/navigating-the-employee-lifecycle-through-sap-successfactors/experiencing-sap-successfactors-employee-central-payroll-in-the-workflow", "y": "", "t": "Employee Central Payroll in the workflow (free lesson)", "b": "Block 5 · slide 43", "s": "learning.sap.com"}, {"u": "https://forms.workday.com/en-us/quick-demos/product-preview-hcm/form.html", "y": "", "t": "Quick Demo: Workday HCM (2:19)", "b": "Block 5 · slide 45 · short form before the video", "s": "workday.com"}];const NAMES=[["Core HR (the employee record)", "Employee Central", "Core HCM"], ["Recruiting", "Recruiting (SmartRecruiters)", "Recruiting / Talent Acquisition"], ["Onboarding", "Onboarding", "Onboarding"], ["Goals and performance", "Performance & Goals", "Talent Optimization"], ["Learning", "Learning", "Learning"], ["Succession, skills and careers", "Succession & Development, Talent Intelligence Hub", "Talent Optimization, Skills Cloud"], ["Compensation", "Compensation", "Compensation"], ["Payroll", "Employee Central Payroll", "Payroll (US, CA, UK, IE, FR, AU)"], ["Time and absence", "Time Tracking / Time Off", "Time Tracking / Absence"], ["Analytics", "People Analytics", "People Analytics"], ["AI assistant", "Joule", "Sana"]];const STATS=[["180+", "countries supported"], ["1,400+", "clients"], ["11M+", "employees served"], ["99.8%", "average payroll accuracy"]];const FLOW=[["Client HR system", "Workday · SuccessFactors · Oracle"], ["Exchange", "one data model"], ["Payroll engines", "Strada Pay · euHReka · partners"], ["Outputs", "payslips · bank · finance · reports"]];const MODS=[["Strada Pay", "Strada's own cloud-native engine. Always on: changes are recalculated as they arrive, with no processing windows."], ["euHReka", "Strada's SAP-powered engine on SAP S/4HANA Private Cloud Edition, with the Payroll Control Center."], ["Payroll Partner Network", "In-country partners for the long tail of countries, behind the same platform and data model."], ["Exchange", "Integration hub: translates any HR system's data into one format; standard finance file in every country."], ["Payroll Management", "Control tower: global dashboard, calendar, checklist, worklist and approvals."], ["People", "One record of every person with all payroll-relevant data and local forms."], ["Portal", "Employee self-service: payslips, documents, requests; 34 languages; WCAG 2.1 AA."], ["Assist", "Case management for payroll questions, with AI classification and draft answers."], ["Analytics", "Ready-made payroll dashboards: cost, overtime, absence, pay gap."], ["Payroll Verification", "Anomaly detection: Ready to Pay / Warning / Not Ready to Pay per person."], ["Strada.AI", "Ask Strada, Payslips Explained, Pay Simulation, variance explanation. No client data used for training."], ["Workday", "Longest-serving Global Payroll Cloud partner, since 2011. EDI, APD, DCoD, Global Payroll Hub, External Payroll Results."], ["SAP SuccessFactors", "Employee Central → SAP integration platform → Strada. Local payroll forms inside SuccessFactors."], ["Oracle HCM", "Certified integration through the Strada Global Payroll Template."]];const PROMPTS=[["Extract", "You are an HR technology consultant. From this RFP text, list the client's requirements as a table: ID, requirement, HR or payroll, priority (high/medium/low) and why. Text: [paste brief]"], ["Map", "For each requirement, name the HRIS module or the Strada piece that covers it. Say when a requirement is not an HRIS topic (for example scheduling or payroll)."], ["Decide", "Compare SAP SuccessFactors and Workday for this client. Give the trade-offs, not a winner. What would you need to verify on the vendor's site?"], ["Challenge", "Act as the client's sceptical HR director. Ask us the three hardest questions about our recommendation."]];const GAPS=[["Expertise", "Do the specialized skills exist for global, regional and local analytics, automation, social engagement and localized HR delivery?"], ["Reach", "Does the HR delivery model reach all people in all geographies, across all channels, communities and partners?"], ["Investment", "Is there investment committed to automation, AI, predictive analytics and a good employee service experience?"], ["Process", "Are HR processes consistent on a global scale, with the local variations required?"], ["Technology", "Does the technology integrate all HR functions and channels, with analytical decision support?"], ["Sourcing", "For the gaps found, will they need external specialized services to complete them?"]];const GLOSS=[["HRIS", "Human Resources Information System: the software that keeps employee data and runs HR processes."], ["HCM", "Human Capital Management: the wider suite of core HR, talent, payroll and analytics."], ["Core HR", "The employee record: who works here, in which job, organisation and contract."], ["Employee Central (EC)", "SAP SuccessFactors' core HR."], ["ECP", "Employee Central Payroll: SAP's cloud payroll, only with Employee Central, for companies that run payroll in-house."], ["PCC", "Payroll Control Center: the payroll checks and monitoring inside ECP."], ["1H / 2H release", "SuccessFactors ships new features twice a year, in the first and second half."], ["System of record", "The single source of truth for HR data. In the Strada model for Workday, Workday is the system of record and Strada runs payroll."], ["PECI", "Payroll Effective Change Interface: Workday's scheduled file of payroll changes."], ["EDI", "Event-Driven Integration: hires, terminations and transfers reach Strada the moment the Workday business process completes."], ["APD", "Additional Payroll Data: country-specific payroll data entered inside Workday. The evolution of Workday VPS."], ["DCoD", "Data Change on Demand: lets Strada pull an employee's data from Workday on demand."], ["GPH", "Global Payroll Hub: status, checklists and variances of every country, inside Workday."], ["EXPR", "External Payroll Results: payroll results sent back to Workday for global reporting and payslips."], ["Exchange", "Strada's integration hub: translates any HR system's data into one data model."], ["Always-on payroll", "Payroll recalculated every time data changes, with no processing windows (Strada Pay)."], ["Retro", "Retroactive calculation: recalculating past periods when a change arrives late."], ["Cut-off", "The date after which changes no longer enter the current payroll."], ["Gross-to-net", "The calculation from gross pay to net pay, after taxes, social security and deductions."], ["Payroll Verification", "Anomaly detection before payment: Ready to Pay, Warning or Not Ready to Pay per person."], ["SOC 1", "An audit report on the controls that affect financial reporting; auditors ask payroll providers for it."], ["Human in the loop", "A person reviews what the AI proposes before it reaches the employee."]];const CLIENTS=[{"name": "Mar Azul Hotels", "tag": "Resort hotels that hire a small town every spring", "sector": "Hospitality", "hq": "Palma de Mallorca, Spain", "people": "4,500 at peak (2,800 off-season)", "hr": "An old on-premise HR system in Spain; spreadsheets everywhere else", "pay": "Four local payroll providers, one per country, four file formats", "emp": [["Spain", "2,600"], ["Mexico", "1,100"], ["Portugal", "400"], ["Dominican Republic", "400"]], "quote": "Every April we hire 1,700 seasonal workers in eight weeks, most of them on a phone, many of them people who worked with us last year. We lose good candidates because applying takes too long, and new staff arrive on day one without contracts signed or training done. In summer my team of six spends its days answering the same payslip questions, and in Mexico our overtime and tips are wrong too often. I want one way of working across our four countries before next season.", "who": "Lucía Ferrer, Chief People Officer", "reqs": [["R1", "HR", "Hire about 1,700 seasonal staff in eight weeks each spring; applying from a phone must take under five minutes."], ["R2", "HR", "Onboarding before day one: contract signature, documents and uniform size collected on mobile."], ["R3", "HR", "Rehire returning seasonal workers in a few clicks, keeping their history and ratings."], ["R4", "HR", "Track mandatory training per hotel (food safety, health and safety) and its expiry."], ["R5", "HR", "Most staff have no corporate email: everything mobile-first, in Spanish, Portuguese and English."], ["R6", "Payroll", "One view of payroll across the four countries instead of four providers and four formats."], ["R7", "Payroll", "Mexico: stop overtime and tips errors; complaints have doubled this year."], ["R8", "Payroll", "Answer recurring payslip questions without the HR team, including at night and at weekends."], ["R9", "Payroll", "Pay leavers correctly and on time at the end of the season (final settlement)."]], "cons": ["Live before the next spring hiring peak", "Prefers standard processes over customisation", "Mid-size budget; wants one partner, not four"], "awake": "Seasonal managers will not use anything that is not as easy as a consumer app."}, {"name": "Nordvolt Batteries", "tag": "A battery maker racing to scale, with works councils watching", "sector": "Manufacturing", "hq": "Leipzig, Germany", "people": "9,000", "hr": "SAP HR on-premise; finance and manufacturing on SAP S/4HANA", "pay": "SAP payroll in-house for Germany; local providers for Sweden, Poland and China", "emp": [["Germany", "5,200"], ["Sweden", "1,800"], ["Poland", "1,500"], ["China", "500"]], "quote": "Our on-premise SAP HR is reaching the end of its life and we must move to the cloud without breaking the link to our SAP finance. Battery engineers are the scarcest people in Europe: we do not know who we have, who could replace whom, or who is about to leave. Our German works councils will block any performance process they do not understand. And our auditors want proof of every payroll check before money leaves the bank.", "who": "Jonas Weber, SVP Human Resources", "reqs": [["R1", "HR", "Replace on-premise SAP HR with cloud core HR, integrated with SAP S/4HANA finance."], ["R2", "HR", "Goals and performance reviews transparent enough for German works councils to approve."], ["R3", "HR", "Know internal skills and build succession plans for 120 critical engineering roles."], ["R4", "HR", "Track safety certifications with expiry dates; block nobody, alert everybody."], ["R5", "HR", "Compensation planning that respects collective agreements in Germany and Sweden."], ["R6", "Payroll", "Payroll in Germany, Sweden, Poland and China with collective agreements and shift premiums."], ["R7", "Payroll", "Auditors require documented checks before each run and SOC 1 reports."], ["R8", "Payroll", "HR enters German local payroll data (social insurance, family data) inside the HR system, not in a separate tool."], ["R9", "Payroll", "Employee payroll data hosted in the EU, except where local law requires otherwise."]], "cons": ["Must keep SAP finance as is", "Works council sign-off needed in Germany", "Two-year programme, phased by country"], "awake": "A big-bang migration that stops the factories' payroll for a month."}, {"name": "Pixelwave", "tag": "A fast-growing software company that refuses to type data twice", "sector": "Technology", "hq": "Austin, Texas, USA", "people": "1,200 today, about 1,700 next year", "hr": "Workday HCM, live for two years", "pay": "Workday Payroll in the US; four local providers fed by spreadsheets elsewhere", "emp": [["United States", "600"], ["India", "220"], ["United Kingdom", "180"], ["Ireland", "120"], ["Brazil", "80"]], "quote": "We will hire 500 people next year and open Germany and Mexico. Workday is our single source of truth and I refuse to let anyone retype data into a payroll provider again. Our engineers leave because they do not see a career here, and our managers want one screen for their team. And when an engineer has a pay question, they expect an answer in Teams in seconds, not a ticket that takes a week.", "who": "Maya Chen, VP People", "reqs": [["R1", "HR", "Hire 500 people in seven countries next year with one recruiting process."], ["R2", "HR", "Show employees internal jobs, gigs and the skills they need for their next move."], ["R3", "HR", "Continuous feedback and quarterly check-ins instead of an annual review."], ["R4", "HR", "One manager view: team, approvals and analytics, on mobile."], ["R5", "Payroll", "Workday stays the single source of truth: no double data entry for non-US payroll."], ["R6", "Payroll", "Payroll results back in Workday for global cost reporting."], ["R7", "Payroll", "Add Germany and Mexico payroll within six months of the first hire there."], ["R8", "Payroll", "Instant answers to pay questions in Microsoft Teams."], ["R9", "Payroll", "Be ready for pay-gap reporting in its European countries."]], "cons": ["Keep Workday; no second HR system", "Fast to add countries", "Engineering-grade expectations of user experience"], "awake": "A payroll partner that slows down a company growing 40% a year."}, {"name": "Clínica Vital", "tag": "Hospitals that never close, and can't find enough nurses", "sector": "Healthcare", "hq": "Madrid, Spain", "people": "7,000", "hr": "Three different HR systems, one per country, from past acquisitions", "pay": "In-house payroll in Spain; outsourced in Portugal and Italy", "emp": [["Spain", "5,000"], ["Portugal", "1,200"], ["Italy", "800"]], "quote": "We have 400 open nursing and medical positions and it takes us 70 days to hire a nurse. Our staff work nights, weekends and on-call shifts, and every month the payroll for those shifts generates complaints. A nurse cannot practise with an expired licence, and today we track that in spreadsheets. Our people are tired: we need to know who is at risk of leaving, and who could lead a unit tomorrow.", "who": "Dr. Elena Ruiz, Chief People Officer", "reqs": [["R1", "HR", "Cut time to hire a nurse from 70 to 35 days; 400 open positions."], ["R2", "HR", "Track professional licences and certifications with expiry alerts; share them with the scheduling system."], ["R3", "HR", "Succession for heads of unit and medical directors."], ["R4", "HR", "Continuing medical education credits tracked per professional."], ["R5", "HR", "Measure burnout and retention risk by hospital and unit."], ["R6", "Payroll", "Night, weekend, on-call and holiday premiums calculated correctly in Spain, Portugal and Italy."], ["R7", "Payroll", "Hours from the scheduling system reach payroll with no manual re-entry."], ["R8", "Payroll", "Staff on night shift get payslip answers when HR is closed."], ["R9", "Payroll", "Monthly overtime and premium cost per hospital for the management committee."]], "cons": ["Three countries, three HR systems to merge", "Patient care can never stop during the change", "Strong data protection: health sector"], "awake": "A wrong night-shift payslip during the go-live month."}, {"name": "GreenRoute Logistics", "tag": "Five acquisitions, nine payrolls, zero single view", "sector": "Logistics", "hq": "Rotterdam, Netherlands", "people": "15,000 employees plus about 3,000 agency workers", "hr": "Five HR systems inherited from five acquisitions", "pay": "Nine payroll providers, each with its own files, calendar and finance format", "emp": [["Netherlands", "3,800"], ["Germany", "3,100"], ["France", "2,200"], ["Poland", "1,900"], ["Spain", "1,200"], ["7 more European countries", "2,800"]], "quote": "We grew by buying companies and we never integrated them. Today I cannot tell the board our total payroll cost before the 20th of the following month, and every country sends finance a different file. We will buy two more companies a year, and each one takes us a year to absorb. I want one HR system, one payroll partner and one picture of our people and our cost, including the agency workers who keep our warehouses running.", "who": "Pieter de Vries, Group HR Director", "reqs": [["R1", "HR", "One core HR for 12 countries and all acquired companies, with one organisation structure."], ["R2", "HR", "Agency workers visible next to employees."], ["R3", "HR", "Absorb a new acquisition in weeks, not a year."], ["R4", "HR", "Global standard processes with as few local variations as possible."], ["R5", "HR", "Board dashboards: headcount, turnover and absence by country."], ["R6", "Payroll", "Replace nine payroll providers with one partner and one data model."], ["R7", "Payroll", "One finance file, the same in every country, into the ERP."], ["R8", "Payroll", "Total payroll cost and readiness visible during the month, not after it."], ["R9", "Payroll", "Catch payroll errors before payment, not after."], ["R10", "Payroll", "Employees served in their own language across 12 countries."]], "cons": ["Phased roll-out by country", "Board wants results within 12 months", "Standard first, exceptions by approval"], "awake": "Twelve countries each asking for an exception until nothing is standard any more."}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>T[k]??k;
+const VIEWS=['map','watch','lab','sheets','glossary'];
+let view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'map';
+let ci=0;try{ci=+(localStorage.getItem('ugr-client')||0)}catch(e){}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}}
+
+function renderStatic(){
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('nav').innerHTML=VIEWS.map(v=>`<a href="#${v}" ${v===view?'aria-current="page"':''}>${t('nav_'+v)}</a>`).join('');
+  $('days').innerHTML=DAYS.map(d=>`<div class="day"><div class="when">${esc(d.when)}</div><h2>${esc(d.title)}</h2>${d.st.map(s=>`<div class="stn"><b>${esc(s[0])}</b><div><p><strong>${esc(s[1])}</strong> · ${esc(s[2])}</p><small>${esc(s[3])}</small></div></div>`).join('')}</div>`).join('');
+  $('strada').innerHTML=CLIPS.map(c=>`<div class="card"><div class="vid" data-src="media/${c.f}.mp4"><img src="media/${c.f}.jpg" alt=""><span class="play">▶ ${c.d}</span></div><div class="bd"><h3>${esc(c.t)}</h3><p>${esc(c.b)}</p></div></div>`).join('');
+  $('public').innerHTML=LINKS.map(l=>`<a class="card" href="${l.u}" target="_blank" rel="noopener">${l.y?`<div class="vid"><img loading="lazy" src="https://i.ytimg.com/vi/${l.y}/hqdefault.jpg" alt=""><span class="play">▶ YouTube</span></div>`:''}<div class="bd"><h3>${esc(l.t)}</h3><p>${esc(l.b)}</p><span class="src">${esc(l.s)} ↗</span></div></a>`).join('');
+  $('sheets').innerHTML=sheets();
+  $('gloss').innerHTML=GLOSS.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('');
+  renderLab();
+}
+function show(){VIEWS.forEach(v=>{const el=$('v-'+v);if(el)el.hidden=v!==view});document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='map')document.querySelector('main').style.display='none';else document.querySelector('main').style.display=''}
+function sheets(){
+  return `<div class="panel" style="margin-bottom:16px"><h3>${t('s1')}</h3><div class="scroll"><table><thead><tr><th>${t('need')}</th><th>SAP SuccessFactors</th><th>Workday</th></tr></thead><tbody>${NAMES.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div><p class="note">${t('namesNote')}</p></div>
+  <div class="panel" style="margin-bottom:16px"><h3>${t('s2')}</h3><div class="stats">${STATS.map(s=>`<div><b>${s[0]}</b>${esc(s[1])}</div>`).join('')}</div>
+  <div class="flow">${FLOW.map(f=>`<div>${esc(f[0])}<small>${esc(f[1])}</small></div>`).join('')}</div>
+  <div class="mods">${MODS.map(m=>`<div><b>${esc(m[0])}</b>${esc(m[1])}</div>`).join('')}</div></div>
+  <div class="panel"><h3>${t('s3')}</h3>${PROMPTS.map(p=>`<div class="prompt"><b>${esc(p[0])}</b> · ${esc(p[1])}</div>`).join('')}<p class="note">${t('promptNote')}</p></div>`;
+}
+function renderLab(){
+  const C=CLIENTS[ci]||CLIENTS[0];
+  $('clients').innerHTML=CLIENTS.map((c,i)=>{const tot=c.emp.reduce((a,e)=>a+ +e[1].replace(/,/g,''),0);return`<button class="cl" aria-pressed="${i===ci}" data-c="${i}"><b>${esc(c.name)}</b><span>${esc(c.sector)} · ${c.emp.length} ${t('countries')}</span><div class="cbar">${c.emp.map(e=>`<i style="flex:${+e[1].replace(/,/g,'')/tot}"></i>`).join('')}</div></button>`}).join('');
+  $('brief').innerHTML=`<h3>${esc(C.name)}</h3><p style="margin:0 0 12px;color:var(--mut)">${esc(C.tag)}</p>
+   <dl class="facts"><dt>${t('hq')}</dt><dd>${esc(C.hq)}</dd><dt>${t('people')}</dt><dd>${esc(C.people)}</dd><dt>${t('hrToday')}</dt><dd>${esc(C.hr)}</dd><dt>${t('payToday')}</dt><dd>${esc(C.pay)}</dd><dt>${t('countriesH')}</dt><dd>${C.emp.map(e=>esc(e[0])+' '+esc(e[1])).join(' · ')}</dd></dl>
+   <blockquote>“${esc(C.quote)}”<cite>${esc(C.who)}</cite></blockquote>
+   <div class="sub" style="margin-bottom:4px">${t('asks')}</div>${C.reqs.map(r=>`<div class="req"><b>${r[0]}</b><span class="tag ${r[1]==='HR'?'hr':'pay'}">${r[1]==='HR'?'HR':'Payroll'}</span><span>${esc(r[2])}</span></div>`).join('')}
+   <div class="sub" style="margin-top:12px">${t('cons')}</div><p style="margin:4px 0 0">${C.cons.map(esc).join(' · ')}</p>
+   <p class="awake">${t('awake')}: ${esc(C.awake)}</p><p class="note">${t('fict')}</p>`;
+  const S=load('ugr-lab-'+ci);
+  const chipset=(k,list)=>`<div class="chips">${list.map(x=>`<button class="chip" data-k="${k}" data-v="${esc(x)}" aria-pressed="${(S[k]||[]).includes(x)}">${esc(x)}</button>`).join('')}</div>`;
+  $('work').innerHTML=`<div class="step"><h4><em>1</em>${t('st1')}</h4><p class="hint">${t('st1h')}</p><textarea id="w-today">${esc(S.today||'')}</textarea></div>
+   <div class="step"><h4><em>2</em>${t('st2')}</h4><p class="hint">${t('st2h')}</p>${GAPS.map((g,i)=>`<label class="g"><input type="checkbox" data-gap="${i}" ${(S.gaps||{})[i]!==undefined?'checked':''}><span><b>${esc(g[0])}</b><small>${esc(g[1])}</small>${(S.gaps||{})[i]!==undefined?`<input type="text" class="ev" data-ev="${i}" placeholder="${t('evid')}" value="${esc(S.gaps[i])}">`:''}</span></label>`).join('')}</div>
+   <div class="step"><h4><em>3</em>${t('st3')}</h4><p class="hint">${t('st3h')}</p>
+    <div class="sub">${t('core')}</div>${chipset('core',['Keep current HR system','SAP SuccessFactors','Workday'])}
+    <div class="sub">${t('talent')}</div>${chipset('talent',['Recruiting','Onboarding','Performance & Goals','Learning','Succession & skills','Compensation','Time & absence','People analytics'])}
+    <div class="sub">${t('strada')}</div>${chipset('strada',['Exchange','Strada Pay','euHReka','Payroll Partner Network','Payroll Management','People','Portal','Assist','Analytics','Payroll Verification','Strada.AI'])}
+    <div class="sub">${t('integ')}</div>${chipset('integ',['Workday · Global Payroll Connect','SuccessFactors → Strada','Oracle HCM template'])}
+    <div class="sub">${t('ai')}</div><textarea id="w-ai">${esc(S.ai||'')}</textarea>
+    <div class="sub">${t('not')}</div><textarea id="w-not">${esc(S.not||'')}</textarea>
+    <div class="sub">${t('risk')}</div><textarea id="w-risk">${esc(S.risk||'')}</textarea></div>
+   <div class="step"><h4><em>4</em>${t('st4')}</h4><p class="hint">${t('st4h')}</p><div class="row2"><button class="btn" id="mk">${t('mk')}</button><button class="btn alt" id="cp">${t('cp')}</button><span class="ok" id="okmsg"></span></div><div class="out" id="pitch" hidden></div></div>`;
+}
+function save(){
+  const S=load('ugr-lab-'+ci);
+  S.today=$('w-today').value;S.ai=$('w-ai').value;S.not=$('w-not').value;S.risk=$('w-risk').value;
+  const gaps={};document.querySelectorAll('[data-gap]').forEach(c=>{if(c.checked){const ev=document.querySelector(`[data-ev="${c.dataset.gap}"]`);gaps[c.dataset.gap]=ev?ev.value:''}});S.gaps=gaps;
+  ['core','talent','strada','integ'].forEach(k=>S[k]=[...document.querySelectorAll(`.chip[data-k="${k}"][aria-pressed="true"]`)].map(b=>b.dataset.v));
+  store('ugr-lab-'+ci,JSON.stringify(S));return S;
+}
+function pitch(){
+  const S=save(),C=CLIENTS[ci];
+  const gaps=Object.entries(S.gaps||{}).map(([i,ev])=>`- ${GAPS[i][0]}${ev?' ('+ev+')':''}`).join('\n')||'-';
+  return `${C.name} · ${t('pitchT')}\n\n${t('st1')}:\n${S.today||'-'}\n\n${t('st2')}:\n${gaps}\n\n${t('st3')}:\n- ${t('core')}: ${(S.core||[]).join(', ')||'-'}\n- ${t('talent')}: ${(S.talent||[]).join(', ')||'-'}\n- ${t('strada')}: ${(S.strada||[]).join(', ')||'-'}\n- ${t('integ')}: ${(S.integ||[]).join(', ')||'-'}\n- ${t('ai')}: ${S.ai||'-'}\n- ${t('not')}: ${S.not||'-'}\n- ${t('risk')}: ${S.risk||'-'}`;
+}
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('.cl');if(c){save();ci=+c.dataset.c;store('ugr-client',ci);renderLab();return}
+  const ch=e.target.closest('.chip');if(ch){ch.setAttribute('aria-pressed',ch.getAttribute('aria-pressed')!=='true');save();return}
+  const v=e.target.closest('.vid[data-src]');if(v){$('lbv').src=v.dataset.src;$('lb').hidden=false;$('lbv').play().catch(()=>{});return}
+  if(e.target.closest('#lbx')||e.target.id==='lb'){$('lbv').pause();$('lb').hidden=true;return}
+  if(e.target.id==='mk'){$('pitch').textContent=pitch();$('pitch').hidden=false;return}
+  if(e.target.id==='cp'){const txt=pitch();$('pitch').textContent=txt;$('pitch').hidden=false;try{await navigator.clipboard.writeText(txt);$('okmsg').textContent=t('copied')}catch(_){$('okmsg').textContent=t('nocopy')}return}
+});
+document.addEventListener('change',e=>{if(e.target.matches('[data-gap]')){save();const S=load('ugr-lab-'+ci);if(e.target.checked){S.gaps[e.target.dataset.gap]='';store('ugr-lab-'+ci,JSON.stringify(S))}renderLab()}});
+document.addEventListener('input',e=>{if(e.target.closest('#work'))save()});
+document.addEventListener('mouseover',e=>{const v=e.target.closest('.vid[data-src]');if(v&&!v.querySelector('video')&&matchMedia('(hover:hover)').matches){const vd=document.createElement('video');vd.src=v.dataset.src;vd.muted=true;vd.loop=true;vd.playsInline=true;v.prepend(vd);vd.play().catch(()=>{});v.addEventListener('mouseleave',()=>vd.remove(),{once:true})}});
+$('fs').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}});
+document.addEventListener('fullscreenchange',()=>$('fsi').setAttribute('d',document.fullscreenElement?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)){view=h;show();scrollTo(0,0)}});
+renderStatic();show();
+}
+</script>
+</body>
+</html>
