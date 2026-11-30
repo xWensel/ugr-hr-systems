@@ -188,7 +188,11 @@ const T={"nav_b5": "Block 5", "nav_b6": "Block 6", "nav_lab": "Client Lab", "h1"
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=k=>T[k]??k;
-const EMBED=typeof EMB!=='undefined'?EMB:{};const u=p=>EMBED[p]||p;
+const EMBED=typeof EMB!=='undefined'?EMB:{};const BLOBS={};
+const u=p=>{const d=EMBED[p];if(!d)return p;if(!p.endsWith('.mp4'))return d;
+  if(!BLOBS[p]){try{const bin=atob(d.split(',')[1]);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);BLOBS[p]=URL.createObjectURL(new Blob([a],{type:'video/mp4'}))}catch(e){BLOBS[p]=d}}
+  return BLOBS[p]};
+const YT_INLINE=/github\.io$/.test(location.hostname);
 const VIEWS=['b5','b6','lab'].filter(v=>v==='lab'?(typeof SHOWLAB==='undefined'||SHOWLAB):!!DECKS[v]);
 let view=VIEWS[0],idx={b5:1,b6:1};
 function parseHash(){const m=location.hash.slice(1).match(/^(b5|b6|lab)(?:-(\d+))?$/);if(!m||!VIEWS.includes(m[1]))return;view=m[1];if(m[2]&&view!=='lab'){const D=DECKS[view];idx[view]=Math.min(Math.max(1,+m[2]),D.n)}}
@@ -230,7 +234,7 @@ function renderDeck(full){
   const cb=document.querySelector('#secs button[aria-pressed=true]');if(cb){const p=$('secs');p.scrollTo({left:cb.offsetLeft-p.offsetLeft-8,behavior:'smooth'})}
   document.querySelectorAll('#strip button').forEach(b=>b.setAttribute('aria-current',+b.dataset.n===i));
   const cs=document.querySelector(`#strip button[data-n="${i}"]`);if(cs){const p=$('strip');p.scrollTo({left:cs.offsetLeft-p.offsetLeft-p.clientWidth/2+cs.clientWidth/2,behavior:'smooth'})}
-  history.replaceState(null,'',`#${view}-${i}`);
+  try{history.replaceState(null,'',`#${view}-${i}`)}catch(e){}
 }
 function go(d){if(view==='lab')return;const D=DECKS[view];const n=Math.min(Math.max(1,idx[view]+d),D.n);if(n!==idx[view]){idx[view]=n;renderDeck(false)}}
 
@@ -277,10 +281,11 @@ function pitch(){
   return `${C.name} · ${t('pitchT')}\n\n${t('st1')}:\n${S.today||'-'}\n\n${t('st2')}:\n${gaps}\n\n${t('st3')}:\n- ${t('core')}: ${(S.core||[]).join(', ')||'-'}\n- ${t('talent')}: ${(S.talent||[]).join(', ')||'-'}\n- ${t('strada')}: ${(S.strada||[]).join(', ')||'-'}\n- ${t('integ')}: ${(S.integ||[]).join(', ')||'-'}\n- ${t('ai')}: ${S.ai||'-'}\n- ${t('not')}: ${S.not||'-'}\n- ${t('risk')}: ${S.risk||'-'}`;
 }
 document.addEventListener('click',async e=>{
+  const na=e.target.closest('nav a[data-v]');if(na){e.preventDefault();view=na.dataset.v;show();scrollTo(0,0);return}
   const c=e.target.closest('.cl');if(c){save();ci=+c.dataset.c;store('ugr-client',ci);renderLab();return}
   const ch=e.target.closest('.chip');if(ch){ch.setAttribute('aria-pressed',ch.getAttribute('aria-pressed')!=='true');save();return}
   const v=e.target.closest('.ov.vid');if(v&&!v.querySelector('video')){v.innerHTML=`<video src="${v.dataset.src}" controls autoplay playsinline></video>`;return}
-  const y=e.target.closest('a[data-yt]');if(y){e.preventDefault();$('lbin').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;$('lbext').href=y.href;$('lb').hidden=false;return}
+  const y=e.target.closest('a[data-yt]');if(y&&YT_INLINE){e.preventDefault();$('lbin').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;$('lbext').href=y.href;$('lb').hidden=false;return}
   if(e.target.closest('#lbx')||e.target.id==='lb'){$('lbin').innerHTML='';$('lb').hidden=true;return}
   const sb=e.target.closest('#secs button');if(sb){idx[view]=DECKS[view].secs[+sb.dataset.s][2];renderDeck(false);return}
   const tb=e.target.closest('#strip button');if(tb){idx[view]=+tb.dataset.n;renderDeck(false);return}
