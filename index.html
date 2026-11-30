@@ -158,7 +158,7 @@ footer b{color:#fff}
 </head>
 <body>
 <header class="bar"><div class="wrap pad">
-  <img src="media/logo_strada_white.png" alt="Strada">
+  <img id="logo" src="media/logo_strada_white.png" alt="Strada">
   <span class="ttl">UGR · Máster en Digitalización de RRHH · X Edición</span>
   <span class="sp"></span>
   <button class="ib" id="fs" aria-label="Full screen" title="Full screen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path id="fsi" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -188,9 +188,10 @@ const T={"nav_b5": "Block 5", "nav_b6": "Block 6", "nav_lab": "Client Lab", "h1"
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=k=>T[k]??k;
-const VIEWS=['b5','b6','lab'];
-let view='b5',idx={b5:1,b6:1};
-function parseHash(){const m=location.hash.slice(1).match(/^(b5|b6|lab)(?:-(\d+))?$/);if(!m)return;view=m[1];if(m[2]&&view!=='lab'){const D=DECKS[view];idx[view]=Math.min(Math.max(1,+m[2]),D.n)}}
+const EMBED=typeof EMB!=='undefined'?EMB:{};const u=p=>EMBED[p]||p;
+const VIEWS=['b5','b6','lab'].filter(v=>v==='lab'?(typeof SHOWLAB==='undefined'||SHOWLAB):!!DECKS[v]);
+let view=VIEWS[0],idx={b5:1,b6:1};
+function parseHash(){const m=location.hash.slice(1).match(/^(b5|b6|lab)(?:-(\d+))?$/);if(!m||!VIEWS.includes(m[1]))return;view=m[1];if(m[2]&&view!=='lab'){const D=DECKS[view];idx[view]=Math.min(Math.max(1,+m[2]),D.n)}}
 parseHash();
 let ci=0;try{ci=+(localStorage.getItem('ugr-client')||0)}catch(e){}
 function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -213,13 +214,13 @@ function renderDeck(full){
   if(full){
     $('dtitle').textContent=D.title;$('dsub').textContent=D.sub;
     $('secs').innerHTML=D.secs.map((s,j)=>`<button data-s="${j}" title="${esc(s[0]+' '+s[1])}"><b>${esc(s[0])}</b>${esc(s[1])}</button>`).join('');
-    $('strip').innerHTML=Array.from({length:D.n},(_,j)=>`<button data-n="${j+1}"><img loading="lazy" src="thumbs/${k}-${pad2(j+1)}.jpg" alt="Slide ${j+1}">${j+1}</button>`).join('');
+    $('strip').innerHTML=Array.from({length:D.n},(_,j)=>`<button data-n="${j+1}"><img loading="lazy" src="${u(`thumbs/${k}-${pad2(j+1)}.jpg`)}" alt="Slide ${j+1}">${j+1}</button>`).join('');
   }
-  $('simg').src=`slides/${k}-${pad2(i)}.jpg`;$('simg').alt=`${D.title}, slide ${i}`;
-  [i-1,i+1].forEach(j=>{if(j>=1&&j<=D.n){const im=new Image();im.src=`slides/${k}-${pad2(j)}.jpg`}});
+  $('simg').src=u(`slides/${k}-${pad2(i)}.jpg`);$('simg').alt=`${D.title}, slide ${i}`;
+  [i-1,i+1].forEach(j=>{if(j>=1&&j<=D.n){const im=new Image();im.src=u(`slides/${k}-${pad2(j)}.jpg`)}});
   const ov=(OV[`${k}-${i}`]||[]);
   $('ovl').innerHTML=ov.map(o=>{const st=`left:${o.box[0]}%;top:${o.box[1]}%;width:${o.box[2]}%;height:${o.box[3]}%`;
-    if(o.type==='video')return`<button class="ov vid" style="${st}" data-src="media/${o.src}.mp4" aria-label="Play video"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#002414"/></svg></span></button>`;
+    if(o.type==='video')return`<button class="ov vid" style="${st}" data-src="${u(`media/${o.src}.mp4`)}" aria-label="Play video"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#002414"/></svg></span></button>`;
     const y=(o.url.match(/[?&]v=([\w-]{6,})/)||[])[1];
     return`<a class="ov lnk" style="${st}" href="${esc(o.url)}" target="_blank" rel="noopener" ${y?`data-yt="${y}"`:''}><span class="bdg">${y?'▶ Watch':'Open ↗'}</span></a>`}).join('');
   $('count').textContent=`${i} / ${D.n}`;
